@@ -95,6 +95,8 @@ npm run build
 
 El resultado queda en la carpeta `dist`.
 
+El build tiene tres pasos: compila el sitio, compila una versión para servidor (`src/entry-server.jsx`) y ejecuta `scripts/prerender.mjs`, que mete el HTML completo y los datos estructurados para Google dentro de `dist/index.html`. Así Google ve todo el contenido sin ejecutar JavaScript. En Vercel el comando de build tiene que ser `npm run build`.
+
 ## Desplegar en Vercel
 
 1. Subir el proyecto a un repositorio de GitHub, GitLab o Bitbucket.

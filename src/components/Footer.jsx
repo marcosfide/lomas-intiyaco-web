@@ -69,12 +69,14 @@ export function Footer({ data }) {
           <p className="footer-heading">{data.ui.footerContactTitle}</p>
           <a className="footer-contact-link" href={data.whatsapp.url} target="_blank" rel="noreferrer">
             <WhatsAppIcon />
-            <span>WhatsApp {data.whatsapp.number}</span>
+            <span>WhatsApp {data.whatsapp.displayNumber}</span>
           </a>
-          <a className="footer-contact-link" href={data.instagram.url} target="_blank" rel="noreferrer">
-            <InstagramIcon />
-            <span>Instagram {data.instagram.handle}</span>
-          </a>
+          {data.instagram ? (
+            <a className="footer-contact-link" href={data.instagram.url} target="_blank" rel="noreferrer">
+              <InstagramIcon />
+              <span>Instagram {data.instagram.handle}</span>
+            </a>
+          ) : null}
           <a className="footer-contact-link" href={data.links.googleMaps} target="_blank" rel="noreferrer">
             <MapIcon />
             <span>Google Maps</span>

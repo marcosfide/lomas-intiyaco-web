@@ -34,7 +34,7 @@ import cabana2Vista from '../assets/images/cabana2/cabana2-vista.webp'
 
 const whatsappMessage = 'Hola, quería consultar disponibilidad en Lomas de Intiyaco.'
 
-const canonicalUrl = 'https://lomas-intiyaco-cabanas.vercel.app/'
+const canonicalUrl = 'https://www.lomasdeintiyaco.com/'
 const heroImage = cabana1Exterior1
 
 export const siteData = {
@@ -52,24 +52,23 @@ export const siteData = {
     'alojamiento en Intiyaco, Córdoba',
   ],
   canonicalUrl,
-  domain: 'lomas-intiyaco-cabanas.vercel.app',
+  domain: 'www.lomasdeintiyaco.com',
   whatsapp: {
     number: '+5491153867487',
     displayNumber: '+54 9 11 5386-7487',
     message: whatsappMessage,
     url: `https://wa.me/5491153867487?text=${encodeURIComponent(whatsappMessage)}`,
   },
-  instagram: {
-    label: 'Instagram',
-    url: 'https://www.instagram.com/cabanas.lomasdeintiyaco/',
-    handle: '@cabanas.lomasdeintiyaco',
-  },
+  // La cuenta anterior fue suspendida. Cuando exista la nueva, completar url y handle
+  // (ej. url: 'https://www.instagram.com/usuario/', handle: '@usuario') y vuelve a aparecer en el pie.
+  instagram: null,
   location: {
     text: 'Intiyaco, Córdoba, Argentina',
     locality: 'Intiyaco',
     region: 'Córdoba',
     country: 'AR',
     address: 'Los Zorzales 65, RP 109, Intiyaco, Calamuchita, Córdoba, Argentina',
+    street: 'Los Zorzales 65, RP 109',
     latitude: -31.9576957,
     longitude: -64.7171616,
     googleMapsUrl:
@@ -168,6 +167,7 @@ export const siteData = {
       image: cabana1Exterior1,
       alt: 'Exterior de la cabaña familiar en Intiyaco, Córdoba',
       capacity: 'Hasta 5 personas',
+      maxGuests: 5,
       galleryAnchor: '#galeria-cabana-1',
       galleryTitle: 'Cabaña 1 - 4/5 personas',
       gallerySubtitle:
@@ -244,6 +244,7 @@ export const siteData = {
       image: cabana2Exterior2,
       alt: 'Exterior de la cabaña para dos o tres personas en Intiyaco',
       capacity: 'Hasta 3 personas',
+      maxGuests: 3,
       galleryAnchor: '#galeria-cabana-2',
       galleryTitle: 'Cabaña 2 - 2/3 personas',
       gallerySubtitle:

@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 
+import { absoluteUrl, buildLocalBusinessSchema } from '../seo/schema'
+
 function setMeta(selector, attributes) {
   let element = document.head.querySelector(selector)
 
@@ -24,60 +26,6 @@ function setLink(selector, attributes) {
   Object.entries(attributes).forEach(([key, value]) => {
     element.setAttribute(key, value)
   })
-}
-
-function absoluteUrl(baseUrl, path) {
-  return new URL(path, baseUrl).toString()
-}
-
-function buildLocalBusinessSchema(data) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': ['LodgingBusiness', 'LocalBusiness'],
-    '@id': `${data.canonicalUrl}#lodging`,
-    name: data.name,
-    legalName: data.name,
-    description: data.description,
-    url: data.canonicalUrl,
-    telephone: data.whatsapp.displayNumber,
-    priceRange: data.schema.priceRange,
-    image: absoluteUrl(data.canonicalUrl, data.images.openGraph),
-    sameAs: [data.instagram.url, data.links.googleMaps],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: data.location.locality,
-      addressRegion: data.location.region,
-      addressCountry: data.location.country,
-      streetAddress: data.location.address,
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: data.location.latitude,
-      longitude: data.location.longitude,
-    },
-    areaServed: [
-      data.location.locality,
-      'La Cumbrecita',
-      'Villa General Belgrano',
-      'Valle de Calamuchita',
-    ],
-    amenityFeature: data.services.map((service) => ({
-      '@type': 'LocationFeatureSpecification',
-      name: service.title,
-      value: true,
-    })),
-    checkinTime: data.schema.checkinTime,
-    checkoutTime: data.schema.checkoutTime,
-    makesOffer: data.cabins.map((cabin) => ({
-      '@type': 'Offer',
-      itemOffered: {
-        '@type': 'Accommodation',
-        name: cabin.title,
-        description: cabin.description,
-        occupancy: cabin.capacity,
-      },
-    })),
-  }
 }
 
 export function Seo({ data }) {
