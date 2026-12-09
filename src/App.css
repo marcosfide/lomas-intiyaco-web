@@ -1386,6 +1386,7 @@ details p {
 }
 
 .rating-summary {
+  border-radius: 18px !important;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1433,6 +1434,7 @@ details p {
 
 .reviews-grid {
   display: grid;
+  align-items: start;
   gap: 16px;
   width: 100%;
   margin-bottom: 28px;
@@ -1472,6 +1474,55 @@ details p {
 .review-author {
   color: #fff;
   font-weight: 700;
+}
+
+.review-card {
+  animation: menu-in 260ms ease;
+}
+
+.review-source {
+  font-size: 0.8rem;
+}
+
+.reviews-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 26px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: background 200ms ease;
+}
+
+.reviews-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.reviews-toggle:focus-visible {
+  outline: 3px solid rgba(229, 178, 111, 0.7);
+  outline-offset: 2px;
+}
+
+.reviews-toggle-icon {
+  display: inline-block;
+  transform: translateY(-3px);
+  transition: transform 200ms ease;
+}
+
+.reviews-toggle-icon.is-open {
+  transform: rotate(180deg) translateY(-3px);
+}
+
+.reviews-text {
+  margin-bottom: 18px !important;
 }
 
 .rating-actions {

@@ -116,6 +116,8 @@ export const siteData = {
     reviewsText:
       '¿Ya nos visitaste? Nos ayuda mucho que cuentes cómo la pasaste.',
     reviewsRead: 'Ver reseñas en Google',
+    reviewsMore: 'Ver más reseñas',
+    reviewsLess: 'Ver menos',
     footerReview: 'Dejanos tu reseña en Google',
     whatsappAria: 'Consultar disponibilidad por WhatsApp',
     copyright: 'Todos los derechos reservados.',
@@ -352,11 +354,47 @@ export const siteData = {
   },
   reviews: {
     rating: '5,0',
-    count: 7,
+    // Actualizar a mano cuando cambie la cantidad en Google.
+    count: 11,
     writeUrl: 'https://search.google.com/local/writereview?placeid=ChIJhyV2NPPJ0pURAc_rbdKIlUk',
     readUrl: 'https://search.google.com/local/reviews?placeid=ChIJhyV2NPPJ0pURAc_rbdKIlUk',
-    // Copiar acá reseñas reales de Google (texto tal cual, nombre como figura en Google).
-    items: [],
+    // Cuántas se ven de entrada; el resto aparece con "Ver más reseñas".
+    visibleCount: 3,
+    // Reseñas reales de Google, copiadas tal cual. Nombre + inicial del apellido.
+    items: [
+      {
+        author: 'Jime L.',
+        text: 'La estadía fue excelente, la cabaña cómoda, limpia y con todo lo necesario, Jorge el anfitrión por demás de atento y Eteri que era quien nos recibió estuvo siempre predispuesta en todo, incluso preguntamos donde podíamos comprar unas copas de vino y enseguida nos consiguieron, muy buen detalle a destacar. Un lugar para descansar y volver siempre, gracias! Hasta la próxima!',
+      },
+      {
+        author: 'Marisa B.',
+        text: 'Hermoso lugar, una vista increíble, a 3 cuadras del río. La cabaña muy limpia, las camas y almohadas super confortables. La vajilla en la cocina completa. Un lugar soñado, tranquilo, para disfrutar y descansar!',
+      },
+      {
+        author: 'Lucas B.',
+        text: 'Que decir de este lugar...paaa Un Lugar alucinante, muy cómodo, todo lo que está bien. 3 cuadras del río que es lo mejor que hay. Muy contento y volveremos pronto ✅ 👌',
+      },
+      {
+        author: 'Brian S.',
+        text: 'Hermoso lugar ….excelente ubicación y con todas las comodidades que se necesitan para vacacionar…. 100% recomendable!!!!',
+      },
+      {
+        author: 'Gustavo L.',
+        text: 'Hermosas cabañas!!! Muy confortables y muy bien equipadas!!! Excelente lugar…para descansar…..',
+      },
+      {
+        author: 'Claudia V.',
+        text: 'El lugar es maravilloso y las cabañas muy hermosas y bien equipadas. Muy recomendable',
+      },
+      {
+        author: 'Moisés Á.',
+        text: 'Muy linda experiencia son 2 veces que estamos yendo linda vista... recomendable',
+      },
+      {
+        author: 'Fernando D.',
+        text: 'Uno de los lugares que más disfruto en Nuestro Vale de Calamuchita, junto a varios otros !',
+      },
+    ],
   },
   services: [
     { icon: 'kitchen', title: 'Cocina equipada', note: 'Para resolver comidas con comodidad durante la estadía.' },

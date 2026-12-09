@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 import { ImageWithFallback } from './ImageWithFallback'
 
 function Stars({ className = '' }) {
@@ -18,6 +20,9 @@ function Stars({ className = '' }) {
 // Reviews over the panoramic photo (replaces the old scenic break, keeping the image/plain rhythm).
 export function Reviews({ data }) {
   const { reviews, scenic } = data
+  const [expanded, setExpanded] = useState(false)
+  const hiddenCount = Math.max(0, reviews.items.length - reviews.visibleCount)
+  const shown = expanded ? reviews.items : reviews.items.slice(0, reviews.visibleCount)
 
   return (
     <section className="reviews-section" id="resenas" aria-labelledby="reviews-title">
@@ -33,22 +38,40 @@ export function Reviews({ data }) {
           <span className="rating-count">{reviews.count} reseñas en Google</span>
         </div>
 
-        {reviews.items.length ? (
-          <div className="reviews-grid">
-            {reviews.items.map((review) => (
-              <figure className="review-card" key={`${review.author}-${review.text.slice(0, 20)}`}>
+        {shown.length ? (
+          <div className="reviews-grid" id="reviews-list">
+            {shown.map((review) => (
+              <figure className="review-card" key={review.author}>
                 <Stars className="review-stars" />
                 <blockquote>“{review.text}”</blockquote>
                 <figcaption>
                   <span className="review-author">{review.author}</span>
-                  {review.date ? <span className="review-date">{review.date}</span> : null}
+                  <span className="review-source">Reseña en Google</span>
                 </figcaption>
               </figure>
             ))}
           </div>
-        ) : (
-          <p className="reviews-text">{data.ui.reviewsText}</p>
-        )}
+        ) : null}
+
+        {hiddenCount ? (
+          <button
+            type="button"
+            className="reviews-toggle"
+            aria-expanded={expanded}
+            aria-controls="reviews-list"
+            onClick={() => {
+              if (expanded) document.getElementById('resenas')?.scrollIntoView({ behavior: 'smooth' })
+              setExpanded(!expanded)
+            }}
+          >
+            {expanded ? data.ui.reviewsLess : `${data.ui.reviewsMore} (${hiddenCount})`}
+            <span className={`reviews-toggle-icon ${expanded ? 'is-open' : ''}`} aria-hidden="true">
+              ⌄
+            </span>
+          </button>
+        ) : null}
+
+        <p className="reviews-text">{data.ui.reviewsText}</p>
 
         <div className="rating-actions">
           <a className="btn btn-primary" href={reviews.writeUrl} target="_blank" rel="noreferrer">
